@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Activities / News - IT College</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <img src="logo.jpg" alt="College Logo" class="logo">
+            <h1 class="college-name">IT College</h1>
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="menu">
+        <ul class="menu-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="activities.html" class="active">College Activities / News</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="about.html">About US</a></li>
+            <li><a href="contact.html">Contact US</a></li>
+            <li><a href="register.html">Student Register</a></li>
+            <li><a href="login.html" id="login-link">Login</a></li>
+            <li><button id="theme-toggle" class="theme-toggle">🌓 Light/Dark</button></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h2>IT Department Activities and College News</h2>
+        <div class="grid" id="activities-grid">
+            <!-- Activities will be dynamically loaded here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> IT College. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="activities.html">News</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Activity Detail Modal -->
+    <div id="activity-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Activity Details</h2>
+                <button class="modal-close" onclick="closeModal('activity-modal')">&times;</button>
+            </div>
+            <div id="modal-body">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/activities.js"></script>
+</body>
+</html>

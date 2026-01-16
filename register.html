@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Register - IT College</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <img src="logo.jpg" alt="College Logo" class="logo">
+            <h1 class="college-name">IT College</h1>
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="menu">
+        <ul class="menu-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="activities.html">College Activities / News</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="about.html">About US</a></li>
+            <li><a href="contact.html">Contact US</a></li>
+            <li><a href="register.html" class="active">Student Register</a></li>
+            <li><a href="login.html" id="login-link">Login</a></li>
+            <li><button id="theme-toggle" class="theme-toggle">🌓 Light/Dark</button></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h2>Student Registration</h2>
+        <div style="margin-bottom: 2rem;">
+            <button class="btn" onclick="showAddForm()">Add New Student</button>
+            <button class="btn btn-secondary" onclick="showViewForm()">Show Student</button>
+            <button class="btn btn-danger" onclick="showDeleteForm()">Delete Student</button>
+        </div>
+
+        <!-- Add/Edit Form -->
+        <div id="add-form-section" class="form-container" style="display: none;">
+            <h3 id="form-title">Add Student</h3>
+            <form id="student-form">
+                <div class="form-group">
+                    <label for="student_ID">Student ID *</label>
+                    <input type="text" id="student_ID" name="student_ID" required>
+                </div>
+                <div class="form-group">
+                    <label for="student_En_Name">Student English Name *</label>
+                    <input type="text" id="student_En_Name" name="student_En_Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="student_Arb_Name">Student Arabic Name *</label>
+                    <input type="text" id="student_Arb_Name" name="student_Arb_Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="student_Password">Password *</label>
+                    <input type="password" id="student_Password" name="student_Password" required>
+                </div>
+                <div class="form-group">
+                    <label for="student_department_Name">Department Name *</label>
+                    <input type="text" id="student_department_Name" name="student_department_Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="student_department_id">Department ID *</label>
+                    <input type="text" id="student_department_id" name="student_department_id" required>
+                </div>
+                <div class="form-group">
+                    <label for="student_Email">Email *</label>
+                    <input type="email" id="student_Email" name="student_Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="student_phone">Phone *</label>
+                    <input type="tel" id="student_phone" name="student_phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="student_Gender">Gender *</label>
+                    <select id="student_Gender" name="student_Gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="student_BoD">Birthdate *</label>
+                    <input type="date" id="student_BoD" name="student_BoD" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn">Save Student</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideAllSections()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- View Form -->
+        <div id="view-form-section" class="form-container" style="display: none;">
+            <h3>View Student</h3>
+            <form id="view-form" onsubmit="viewStudent(event)">
+                <div class="form-group">
+                    <label for="view_student_ID">Student ID *</label>
+                    <input type="text" id="view_student_ID" name="view_student_ID" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn">View Student</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideAllSections()">Cancel</button>
+                </div>
+            </form>
+            <div id="view-result" style="margin-top: 2rem;"></div>
+        </div>
+
+        <!-- Delete Form -->
+        <div id="delete-form-section" class="form-container" style="display: none;">
+            <h3>Delete Student</h3>
+            <form id="delete-form" onsubmit="deleteStudentData(event)">
+                <div class="form-group">
+                    <label for="delete_student_ID">Student ID *</label>
+                    <input type="text" id="delete_student_ID" name="delete_student_ID" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-danger">Delete Student</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideAllSections()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> IT College. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="activities.html">News</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

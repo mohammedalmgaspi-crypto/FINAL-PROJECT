@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers - IT College</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <img src="logo.jpg" alt="College Logo" class="logo">
+            <h1 class="college-name">IT College</h1>
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="menu">
+        <ul class="menu-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="activities.html">College Activities / News</a></li>
+            <li><a href="departments.html" class="active">Departments</a></li>
+            <li><a href="about.html">About US</a></li>
+            <li><a href="contact.html">Contact US</a></li>
+            <li><a href="register.html">Student Register</a></li>
+            <li><a href="login.html" id="login-link">Login</a></li>
+            <li><button id="theme-toggle" class="theme-toggle">🌓 Light/Dark</button></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h2 id="page-title">Department Teachers</h2>
+        <div style="margin-bottom: 1rem;">
+            <button class="btn" onclick="showTeacherForm()">Add Teacher</button>
+            <a href="departments.html" class="btn btn-secondary" style="margin-left: 1rem;">Back to Departments</a>
+        </div>
+        
+        <div class="table-container">
+            <table id="teachers-table">
+                <thead>
+                    <tr>
+                        <th>Teacher ID</th>
+                        <th>English Name</th>
+                        <th>Arabic Name</th>
+                        <th>Prefix</th>
+                        <th>Degree</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="teachers-tbody">
+                    <!-- Teachers will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Teacher Form Modal -->
+    <div id="teacher-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add/Edit Teacher</h2>
+                <button class="modal-close" onclick="closeTeacherModal()">&times;</button>
+            </div>
+            <form id="teacher-form">
+                <div class="form-group">
+                    <label for="teacher_ID">Teacher ID *</label>
+                    <input type="text" id="teacher_ID" name="teacher_ID" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacher_En_Name">Teacher English Name *</label>
+                    <input type="text" id="teacher_En_Name" name="teacher_En_Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacher_Arb_Name">Teacher Arabic Name *</label>
+                    <input type="text" id="teacher_Arb_Name" name="teacher_Arb_Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacher_prefix">Prefix *</label>
+                    <input type="text" id="teacher_prefix" name="teacher_prefix" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacher_degree">Degree *</label>
+                    <input type="text" id="teacher_degree" name="teacher_degree" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn">Save Teacher</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeTeacherModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; <span id="current-year"></span> IT College. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="activities.html">News</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/teachers.js"></script>
+</body>
+</html>
